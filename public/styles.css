@@ -1,0 +1,254 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-image: url('img/noche.svg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  /*background: radial-gradient(#000000, #1a1a1a);*/
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+/* Contenedor del ramo centrado */
+.flower-container {
+  position: absolute;
+  top: 80%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 500px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Flor base */
+.flower {
+  position: absolute;
+  background-image: url('img/flower.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 100%;
+  animation: rise 1.5s forwards;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 150, 0.6))
+          drop-shadow(0 0 20px rgba(255, 255, 200, 0.3));
+}
+
+.flower.swaying {
+  animation: sway 3s infinite ease-in-out;
+}
+
+/* Animación de entrada */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(100px) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rotation));
+  }
+}
+/* Colores de flores */
+.glow-gold {
+  filter: drop-shadow(0 0 35px rgba(255, 215, 0, 0.6));
+}
+
+.glow-pink {
+  filter: drop-shadow(0 0 35px rgba(255, 182, 193, 0.6));
+}
+
+.glow-blue {
+  filter: drop-shadow(0 0 35px rgba(173, 216, 230, 0.6));
+}
+/* Tamaños y rotaciones individuales */
+.flower.big {
+  width: 150%;
+  height: 150%;
+  bottom: 0px;
+  left: 10px;
+  --rotation: 0deg;
+}
+
+.flower.medium:nth-of-type(2) {
+  width: 110%;
+  height: 110%;
+  bottom: 0px;
+  left: 40px;
+  --rotation: -18deg;
+}
+
+.flower.medium:nth-of-type(3) {
+  width: 98%;
+  height: 98%;
+  bottom: 0px;
+  left: 40px;
+  --rotation: 18deg;
+}
+
+.flower.small:nth-of-type(4) {
+  width: 75%;
+  height: 75%;
+  bottom: 0px;
+  left: 60px;
+  --rotation: -12deg;
+}
+
+.flower.small:nth-of-type(5) {
+  width: 65%;
+  height: 65%;
+  bottom: 0px;
+  left: 30px;
+  --rotation: 12deg;
+}
+
+.flower.tiny {
+  width: 40%;
+  height: 40%;
+  bottom: 0px;
+  left: 80px;
+  --rotation: -6deg;
+}
+
+/* Texto romántico */
+
+.romantic-text {
+  position: absolute;
+  top: 0%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  padding: 20px 30px;
+  text-align: center;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.6;
+  font-family: 'Segoe UI', 'Georgia', serif;
+  color: #fff;
+  text-shadow: 
+    0 0 8px rgba(255, 255, 200, 0.6),
+    0 0 16px rgba(150, 239, 255, 0.4);
+  opacity: 0;
+  animation: opacity 1s ease-in;
+  /*transition: opacity 3s ease-in;*/
+  z-index: 2;
+  overflow: hidden;
+}
+
+.romantic-text.visible {
+  opacity: 1;
+}
+
+@keyframes sway {
+  0%   { transform: translateY(0) rotate(-10deg); }
+  50%  { transform: translateY(0) rotate(10deg); }
+  100% { transform: translateY(0) rotate(-10deg); }
+}
+
+.shooting-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(45deg, var(--color), transparent);
+  opacity: 0;
+  transform: rotate(45deg);
+  animation: shoot 1.5s ease-out forwards;
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(600px, 600px) rotate(-45deg);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  body {
+    background-position: center;
+    background-size: cover;
+  }
+
+  .flower-container {
+    top: 105%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: auto;
+  }
+
+  .flower.big {
+    width: 540px;
+    height: 540px;
+    left: 0px;
+  }
+
+  .flower.medium:nth-of-type(2){
+    width: 410px;
+    height: 410px;
+    left: 20px;
+  }
+  .flower.medium:nth-of-type(3) {
+    width: 340px;
+    height: 340px;
+    left: 20px;
+  }
+
+  .flower.small:nth-of-type(4){
+    width: 300px;
+    height: 300px;
+    left: 30px;
+  }
+  .flower.small:nth-of-type(5) {
+    width: 255px;
+    height: 255px;
+    left: 30px;
+  }
+
+  .flower.tiny {
+    width: 200px;
+    height: 200px;
+    left: 40px;
+  }
+
+  .romantic-text {
+    top: 5%;
+    font-size: 1.2rem;
+    width: 95%;
+    padding: 0 10px;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.6;
+    font-family: 'Segoe UI', 'Georgia', serif;
+    color: #fff;
+    text-shadow: 
+      0 0 8px rgba(255, 255, 200, 0.6),
+      0 0 16px rgba(150, 239, 255, 0.4);
+  }
+
+  .star {
+    height: 60px;
+  }
+}
